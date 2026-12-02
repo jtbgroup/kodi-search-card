@@ -6,7 +6,6 @@ export const resultContainerCSS = css`
     }
 
     .results-wrapper {
-        background-color: #141414;
         padding: 0 16px 16px 16px;
     }
 
@@ -38,6 +37,5 @@ export const resultContainerCSS = css`
         text-align: center;
         padding: 32px;
         font-size: 0.95rem;
-        background-color: #141414;
     }
 `;

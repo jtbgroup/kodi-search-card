@@ -18,12 +18,8 @@ export const resultGridCSS = css`
         cursor: pointer;
     }
 
-    .grid-card:hover {
-        opacity: 0.8;
-    }
-
     .grid-title {
-        color: #ffffff;
+        color: var(--primary-text-color);
         font-size: 0.85rem;
         font-weight: 500;
         line-height: 1.2;
@@ -34,10 +30,15 @@ export const resultGridCSS = css`
         -webkit-line-clamp: 2;
         -webkit-box-orient: vertical;
         margin-top: 8px;
+        transition: color 0.2s ease;
+    }
+
+    .grid-card:hover .grid-title {
+        color: var(--accent-color, var(--primary-color));
     }
 
     .grid-meta {
-        color: #8a8a8a;
+        color: var(--secondary-text-color);
         font-size: 0.75rem;
         margin-top: 2px;
         white-space: nowrap;

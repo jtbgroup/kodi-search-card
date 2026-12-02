@@ -1,4 +1,4 @@
-export const CARD_VERSION = "5.0.5";
+export const CARD_VERSION = "5.0.6";
 
 export const CATEGORY_MOVIES = "movies";
 export const CATEGORY_SONGS = "songs";

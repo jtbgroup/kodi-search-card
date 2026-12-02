@@ -15,7 +15,7 @@ export const resultListCSS = css`
         display: flex;
         align-items: center;
         padding: 10px 0;
-        border-bottom: 1px solid #252525;
+        border-bottom: 1px solid var(--divider-color);
         cursor: pointer;
         gap: 12px;
     }
@@ -25,8 +25,7 @@ export const resultListCSS = css`
     }
 
     .list-item:hover {
-        opacity: 0.8;
-        background: var(--secondary-background-color);
+        background: transparent;
     }
 
     .item-info {
@@ -37,12 +36,17 @@ export const resultListCSS = css`
     }
 
     .item-title {
-        color: var(--secondary-text-color);
+        color: var(--primary-text-color);
         font-weight: 500;
         font-size: 0.95rem;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        transition: color 0.2s ease;
+    }
+
+    .list-item:hover .item-title {
+        color: var(--accent-color, var(--primary-color));
     }
 
     .item-genre {
@@ -56,7 +60,7 @@ export const resultListCSS = css`
     }
 
     .item-subtext {
-        color: #8a8a8a;
+        color: var(--secondary-text-color);
         font-size: 0.8rem;
         margin-top: 2px;
         white-space: nowrap;
@@ -65,7 +69,7 @@ export const resultListCSS = css`
     }
 
     .item-duration {
-        color: #8a8a8a;
+        color: var(--secondary-text-color);
         font-size: 0.8rem;
         font-family: monospace;
         margin-left: 12px;

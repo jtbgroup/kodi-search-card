@@ -8,17 +8,15 @@ export const albumDetailViewCSS = css`
     .artist-detailed-view {
         display: flex;
         flex-direction: column;
-        gap: 20px;
+        gap: 12px;
     }
 
     .album-detailed-row {
         display: flex;
         gap: 20px;
-        background: #1c1c1c;
         border-radius: 8px;
         padding: 16px;
-        margin-bottom: 20px;
-        border: 1px solid #2d2d2d;
+        border: 1px solid var(--divider-color);
     }
 
     @media (max-width: 600px) {
@@ -45,13 +43,13 @@ export const albumDetailViewCSS = css`
     .album-detailed-title {
         font-weight: 600;
         font-size: 0.9rem;
-        color: #fff;
+        color: var(--primary-text-color);
         line-height: 1.2;
     }
 
     .album-detailed-year {
         font-size: 0.8rem;
-        color: #8a8a8a;
+        color: var(--secondary-text-color);
         margin-top: 2px;
     }
 
@@ -68,16 +66,11 @@ export const albumDetailViewCSS = css`
         align-items: center;
         padding: 3px 5px;
         border-radius: 4px;
-        transition: background 0.2s;
-        border-bottom: 1px solid #252525;
-    }
-
-    .album-song-item:hover {
-        background: #2a2a2a;
+        border-bottom: 1px solid var(--divider-color);
     }
 
     .song-index {
-        color: #8a8a8a;
+        color: var(--secondary-text-color);
         margin-right: 8px;
         width: 20px;
         font-size: 0.85rem;
@@ -85,15 +78,20 @@ export const albumDetailViewCSS = css`
 
     .song-title {
         flex-grow: 1;
-        color: #ffffff;
+        color: var(--primary-text-color);
         font-size: 0.9rem;
         white-space: normal;
         overflow: hidden;
         text-overflow: ellipsis;
+        transition: color 0.2s ease;
+    }
+
+    .album-song-item:hover .song-title {
+        color: var(--accent-color, var(--primary-color));
     }
 
     .song-duration {
-        color: #8a8a8a;
+        color: var(--secondary-text-color);
         font-size: 0.8rem;
         margin-right: 12px;
         font-family: monospace;
@@ -111,7 +109,7 @@ export const albumDetailViewCSS = css`
     }
 
     .no-songs-msg {
-        color: #8a8a8a;
+        color: var(--secondary-text-color);
         font-style: italic;
         padding: 12px;
         font-size: 0.85rem;

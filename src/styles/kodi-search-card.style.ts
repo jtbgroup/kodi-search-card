@@ -62,9 +62,7 @@ export const kodiSearchCardCSS = css`
         animation: pulse-dot 1s infinite;
     }
 
-    .search-content {
-        background-color: #141414;
-    }
+ 
     .version-footer {
         text-align: right;
         font-size: 0.7em;

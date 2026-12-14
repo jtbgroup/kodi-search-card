@@ -1,5 +1,5 @@
 import { HomeAssistant } from "custom-card-helpers";
-import { CATEGORY_ALBUMS, CATEGORY_CHANNELS, CATEGORY_EPISODES, CATEGORY_MOVIES, CATEGORY_MUSICVIDEOS, CATEGORY_SEASONS, CATEGORY_SONGS, CATEGORY_TVSHOWS } from "../const";
+import { CATEGORY_ALBUMS, CATEGORY_ARTISTS, CATEGORY_CHANNELS, CATEGORY_EPISODES, CATEGORY_MOVIES, CATEGORY_MUSICVIDEOS, CATEGORY_SEASONS, CATEGORY_SONGS, CATEGORY_TVSHOWS } from "../const";
 
 export interface SearchResultItem {
     movieid?: string | number;
@@ -51,6 +51,15 @@ export class ThumbnailService {
     }
 
     /**
+     * Whether the browser can load the URL itself. An https page blocks
+     * plain http art, so that goes through the Home Assistant proxy.
+     */
+    private _isDirectUrl(url: string | undefined): boolean {
+        if (!url) return false;
+        return url.startsWith("https:") || (url.startsWith("http:") && window.location.protocol === "http:");
+    }
+
+    /**
      * Resolves the appropriate thumbnail URL based on the media type.
      */
     public getItemThumbnailUrl(
@@ -67,7 +76,7 @@ export class ThumbnailService {
 
         // Movies
         if (cat === CATEGORY_MOVIES && item.movieid) {
-            if (cleanedArt && cleanedArt.startsWith("http")) {
+            if (this._isDirectUrl(cleanedArt)) {
                 return cleanedArt;
             }
 
@@ -86,21 +95,35 @@ export class ThumbnailService {
             (cat === CATEGORY_TVSHOWS && item.tvshowid) ||
             (cat === CATEGORY_SEASONS && item.seasonid) || (cat === CATEGORY_MUSICVIDEOS && item.musicvideoid)
         ) {
-            if (cleanedArt && cleanedArt.startsWith("http")) {
+            if (this._isDirectUrl(cleanedArt)) {
                 return cleanedArt;
+            }
+
+            if (this.kodiEntityId && cleanedArt) {
+                if (cat === CATEGORY_EPISODES) {
+                    return `/api/media_player_proxy/${this.kodiEntityId}/browse_media/episode/${item.episodeid}`;
+                }
+
+                if (cat === CATEGORY_TVSHOWS) {
+                    return `/api/media_player_proxy/${this.kodiEntityId}/browse_media/tvshow/${item.tvshowid}`;
+                }
+
+                if (cat === CATEGORY_SEASONS && item.tvshowid !== undefined && item.season !== undefined) {
+                    return `/api/media_player_proxy/${this.kodiEntityId}/browse_media/season/${item.tvshowid}/${item.season}`;
+                }
             }
         }
 
         // CHANNELS
         if (cat === CATEGORY_CHANNELS) {
-           if (cleanedArt && cleanedArt.startsWith("http")) {
+           if (this._isDirectUrl(cleanedArt)) {
                 return cleanedArt;
             }
         }
 
         // ALBUMS
         if (cat === CATEGORY_ALBUMS && item.albumid) {
-            if (cleanedArt && cleanedArt.startsWith("http")) {
+            if (this._isDirectUrl(cleanedArt)) {
                 return cleanedArt;
             }
 
@@ -113,9 +136,20 @@ export class ThumbnailService {
             return `/api/media_player_proxy/${this.kodiEntityId}/browse_media/album/${String(item.albumid)}`;
         }
 
+        // ARTISTS
+        if (cat === CATEGORY_ARTISTS && item.artistid) {
+            if (this._isDirectUrl(cleanedArt)) {
+                return cleanedArt;
+            }
+
+            if (this.kodiEntityId && cleanedArt) {
+                return `/api/media_player_proxy/${this.kodiEntityId}/browse_media/artist/${item.artistid}`;
+            }
+        }
+
         // SONGS
         if (cat === CATEGORY_SONGS) {
-            if (cleanedArt && cleanedArt.startsWith("http")) {
+            if (this._isDirectUrl(cleanedArt)) {
                 return cleanedArt;
             }
 

@@ -1,6 +1,6 @@
 {
     "name": "kodi-search-card",
-    "version": "5.0.6",
+    "version": "5.0.7",
     "description": "Kodi Search Card",
     "keywords": [
         "home-assistant",
@@ -51,3 +51,4 @@
         "rollup": "rollup -c"
     }
 }
+

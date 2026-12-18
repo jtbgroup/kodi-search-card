@@ -1,9 +1,13 @@
 # SEARCH CARD - Changelog
 
+## 5.0.7
+
+- BugFix : images are now also displayed on HTTPS (Thanks to [kel-mo](https://github.com/kel-mo))
+
 ## 5.0.6
 
 - Bugfix : colors of backgrounds in the search result
-  
+
 ## 5.0.2
 
 - Bugfix in the css of the album details
